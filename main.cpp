@@ -5,7 +5,7 @@
 using namespace std;
 
 class Array {
-private:
+protected:
     int* data;
     int size;
 
@@ -99,22 +99,21 @@ public:
     ExtArray(const Array& other) : Array(other) {}
 
     double Average() const {
-        if (getSize() == 0) return 0.0;
+        if (size == 0) return 0.0;
 
         double sum = 0.0;
-        for (int i = 0; i < getSize(); i += 1) {
-            sum += getValue(i);
+        for (int i = 0; i < size; i += 1) {
+            sum += data[i];
         }
-        return sum / getSize();
+        return sum / size;
     }
 
     double Median() const {
-        int size = getSize();
         if (size == 0) return 0.0;
 
         int* temp = new int[size];
         for (int i = 0; i < size; i += 1) {
-            temp[i] = getValue(i);
+            temp[i] = data[i];
         }
 
         sort(temp, temp + size);
@@ -132,24 +131,24 @@ public:
     }
 
     int Min() const {
-        if (getSize() == 0) return 0;
+        if (size == 0) return 0;
 
-        int minVal = getValue(0);
-        for (int i = 1; i < getSize(); i += 1) {
-            if (getValue(i) < minVal) {
-                minVal = getValue(i);
+        int minVal = data[0];
+        for (int i = 1; i < size; i += 1) {
+            if (data[i] < minVal) {
+                minVal = data[i];
             }
         }
         return minVal;
     }
 
     int Max() const {
-        if (getSize() == 0) return 0;
+        if (size == 0) return 0;
 
-        int maxVal = getValue(0);
-        for (int i = 1; i < getSize(); i += 1) {
-            if (getValue(i) > maxVal) {
-                maxVal = getValue(i);
+        int maxVal = data[0];
+        for (int i = 1; i < size; i += 1) {
+            if (data[i] > maxVal) {
+                maxVal = data[i];
             }
         }
         return maxVal;
